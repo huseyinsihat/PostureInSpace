@@ -1,0 +1,756 @@
+00185 [P07] ===== PAGE 7 =====
+00186 [P07]  
+00187 [P07] 7 
+00188 [P07]  
+00189 [P07] 1. GİRİŞ 
+00190 [P07] Bu doküman Havacılıkta Yapay Zekâ Yarışması öncesi ve yarışma sırasında yarışmacıların bilgisi 
+00191 [P07] dahilinde olması gereken durumları içermektedir. 
+00192 [P07] 2. GÖREVLER 
+00193 [P07] TEKNOFEST 2026 Havacılıkta Yapay Zekâ yarışması kapsamında yarışmacılar üç farklı görevi yerine 
+00194 [P07] getirecek algoritmalar geliştirmelidir. Bu görevler nesne tespiti, pozisyon kestirimi ve görüntü 
+00195 [P07] eşleştirmedir. Yarışmacılar, hava aracının alt -görüş kamerasından aldıkları görüntüleri kendi 
+00196 [P07] geliştirdikleri algoritmalar ile işleyerek, ilk görev için görüntü karesindeki belirli nesneleri ve bu 
+00197 [P07] nesnelere ait hareket durumlarını tespit etmeli, ikinci görev için hava aracının zamana bağlı olarak 
+00198 [P07] pozisyon bilgisini kestirmeli ve üçüncü görev için ise, gö rev başlangıcında paylaşılan referans 
+00199 [P07] nesneleri hava aracı görüntülerinden tespit etmelidir. Aşağıda görevlerle ilgili ayrıntılı bilgi verilmiştir. 
+00200 [P07] 2.1. Birinci Görev: Nesne Tespiti 
+00201 [P07] Havacılıkta Yapay Zekâ yarışması kapsamında yarışmacılar tarafından tespit edilmesi beklenen 
+00202 [P07] nesne türleri taşıt, insan, Uçan Araba Park (UAP) ve Uçan Ambulans İniş (UAİ) alanları olmak üzere 
+00203 [P07] 4 adettir. Taşıt sınıfı için ayrıca nesnenin hareketli veya hareketsiz olma durumunun , UAP ve UAİ 
+00204 [P07] sınıfları için ise inilebilir olma durumu bilgisinin de tespit edilmesi gerekmektedir. Yarışmacılara 
+00205 [P07] verilecek olan video kareleri ile ilgili teknik bilgiler aşağıdaki gibidir: 
+00206 [P07] ● Yarışmacılara verilecek olan videolar , hava aracının kalkışını, inişini ve seyrüseferini 
+00207 [P07] içerebilir. Bu nedenle yarışmacılar u çuş vide olarında hava aracının yerden yüksekliğinin 
+00208 [P07] değişebileceği durumlar için de hazırlık yapmalıdır. 
+00209 [P07] ● Her bir oturumda, yarışmacılara işlemeleri için verilecek olan videonun süresi 5 dakikadır ve 
+00210 [P07] saniyedeki kare sayısı (FPS) 7.5 olacaktır. Bu sebeple her oturumda yarışmacılara toplam 
+00211 [P07] 2250 adet görüntü karesi verilecektir ve takımlardan toplam 2250 adet son uç 
+00212 [P07] beklenmektedir. Uçuş süreleri ve verilecek görüntü kare sayısı değişkenlik gösterebilir. 
+00213 [P07] ● Videolar Full HD veya 4K çözünürlüğünde çekilmektedir. 
+00214 [P07] ● Video kareleri herhangi bir görüntü formatında olabilir (jpg, png vs.). 
+00215 [P07] ● Videolar tek tek karelere ayrılacak ve sıralı olarak yarışmacılara sunulacaktır. 
+00216 [P07] ● Yarışmada kullanılacak videolar günün herhangi bir vaktinde kayda alınmış görüntülerden 
+00217 [P07] elde edilecektir.   
+00218 [P07] ● Hava aracının kar, yağmur vb. hava koşullarında da uçabilmesi sebebi ile yarışma esnasında 
+00219 [P07] bu şartlar altında da algoritmalarının test edilebileceği göz önünde bulundurulmalıdır. 
+00220 [P07] ● Hava aracının şehir, orman ve deniz üzerinde uçabilmesi sebebi ile yarışma esnasında bu 
+00221 [P07] şartlar altında da algoritmalarının test edilebileceği göz önünde bulundurulmalıdır. 
+00222 [P07] ● Kamera açısı, hava aracının hareketine bağlı olarak 70 -90 derece aralığında değişken 
+00223 [P07] olacaktır. İnsan tespitinde dik açıdan kaynaklı problemleri ve kamera açısı 0 -70 derece 
+00224 [P07] 
+00225 [P08] ===== PAGE 8 =====
+00226 [P08]  
+00227 [P08] 8 
+00228 [P08]  
+00229 [P08] aralığındayken uzaktaki nesnelerin tespit edilememesi (  Şekil 1 ) gibi durumları engellemek 
+00230 [P08] için veri seti içeriği belirlenmiş açı değerleri kullanılarak hazırlanacaktır. Şekil 2’de uygun olan 
+00231 [P08] çekim açısı örneği ifade edilmiştir. 
+00232 [P08]  
+00233 [P08]  
+00234 [P08] Şekil 1: Çekim Açısı Durumları (Uygun Olmayan Çekim Açısı) 
+00235 [P08]  
+00236 [P08]  
+00237 [P08] Şekil 2: Çekim Açısı Durumları (Uygun Olmayan Çekim Açısı) 
+00238 [P08]  
+00239 [P08] ● Hava aracının alt-görüş kamerasında olabilecek olağan hatalar sebebi ile dağıtılan görüntü 
+00240 [P08] karelerinde bozulmalar bulunabilir. Görülebilecek bozukluklara örnek olarak bulanıklık ve 
+00241 [P08] ölü pikseller verilebilir. Örnek bir bozulma Şekil 3’te gösterilmiştir. 
+00242 [P08] ● Hava aracının alt-görüş kamerasında olabilecek olağan hatalar sebebi ile dağıtılan görüntü 
+00243 [P08] karelerinde tekrarlamalar/donmalar veya verilen karedeki görüntünün tamamen kaybı gibi 
+00244 [P08] durumlar bulunabilir. 
+00245 [P08] ● Hava aracından alınan görüntüler rgb veya termal kamera ile elde edilmiş olabilir. 
+00246 [P08]  
+00247 [P08]  
+00248 [P08] 
+00249 [P08] 
+00250 [P09] ===== PAGE 9 =====
+00251 [P09]  
+00252 [P09] 9 
+00253 [P09]  
+00254 [P09]  
+00255 [P09]  
+00256 [P09]  
+00257 [P09] Şekil 3: Örnek Görüntü Bozulması 
+00258 [P09]  
+00259 [P09] 2.1.1. Taşıt ve İnsan Tespiti 
+00260 [P09] ● Taşıt ve insan tespiti yapılırken görüntü karesinin tamamında bulunan tüm taşıt ve insanlar 
+00261 [P09] dikkate alınmalıdır. 
+00262 [P09] ● Tespit edilen taşıtlar, hareketli veya hareketsiz olma durumuna göre sınıflandırılmalıdır. 
+00263 [P09] ● Taşıt listesi yarışma şartnamesinde de belirtildiği üzere Tablo 2’de gösterilmiştir. 
+00264 [P09]  
+00265 [P09]  
+00266 [P09]  
+00267 [P09]  
+00268 [P09]  
+00269 [P09]  
+00270 [P09]  
+00271 [P09]  
+00272 [P09]  
+00273 [P09]  
+00274 [P09]  
+00275 [P09]  
+00276 [P09]  
+00277 [P09] 
+00278 [P09] 
+00279 [P10] ===== PAGE 10 =====
+00280 [P10]  
+00281 [P10] 10 
+00282 [P10]  
+00283 [P10]  
+00284 [P10] Tablo 2: Taşıt ve İnsan Sınıflarını İçeren Tablo 
+00285 [P10]  
+00286 [P10] Sınıf 
+00287 [P10]  
+00288 [P10] Sınıf 
+00289 [P10] ID 
+00290 [P10]  
+00291 [P10] İniş Durumunun 
+00292 [P10] Alabileceği 
+00293 [P10] Değerler 
+00294 [P10]  
+00295 [P10] Hareket 
+00296 [P10] Durumunun 
+00297 [P10] Alabileceği 
+00298 [P10] Değerler 
+00299 [P10]  
+00300 [P10] Detay 
+00301 [P10]  
+00302 [P10]  
+00303 [P10]  
+00304 [P10]  
+00305 [P10]  
+00306 [P10]  
+00307 [P10]  
+00308 [P10] Taşıt 
+00309 [P10]  
+00310 [P10]  
+00311 [P10]  
+00312 [P10]  
+00313 [P10]  
+00314 [P10]  
+00315 [P10]  
+00316 [P10] 0 
+00317 [P10]  
+00318 [P10]  
+00319 [P10]  
+00320 [P10]  
+00321 [P10]  
+00322 [P10]  
+00323 [P10]  
+00324 [P10] -1 
+00325 [P10]  
+00326 [P10]  
+00327 [P10]  
+00328 [P10]  
+00329 [P10]  
+00330 [P10]  
+00331 [P10]  
+00332 [P10] 0,1 
+00333 [P10] Aşağıda maddeler halinde verilen tüm nesne 
+00334 [P10] türleri taşıt olarak değerlendirilmelidir: 
+00335 [P10]  
+00336 [P10] Motorlu karayolu taşıtları 
+00337 [P10] Otomobiller 
+00338 [P10] Motosikletler 
+00339 [P10] Otobüsler 
+00340 [P10] Kamyonlar 
+00341 [P10] Traktör, atv vb. kara araçları 
+00342 [P10] Raylı taşıtlar 
+00343 [P10] Trenler 
+00344 [P10] Lokomotifler 
+00345 [P10] Vagonlar 
+00346 [P10] Tramvaylar 
+00347 [P10] Monoraylar 
+00348 [P10] Füniküler 
+00349 [P10] Tüm deniz taşıtları 
+00350 [P10] İnsan 1 -1 -1 Ayakta duran ya da oturan fark etmeksizin tüm 
+00351 [P10] insanlar değerlendirilmelidir. 
+00352 [P10]  
+00353 [P10] ● Görüntü karesinde tren olması durumunda lokomotif ve vagonların her biri ayrı birer obje 
+00354 [P10] olarak tanımlanmalıdır. 
+00355 [P10] ● Tamamı görünmeyen taşıt ve insan nesnelerinin de tespit edilmesi beklenmektedir. Örneği n 
+00356 [P10] Şekil 4’teki gibi bir kısmı görüntüden çıkmış araçlar da dahil karelerde bulunan tüm nesneler 
+00357 [P10] tespit edilmelidir. 
+00358 [P10]  
+00359 [P10] Tablo 3: Hareket Durumu Değerleri 
+00360 [P10] Hareket Durum ID Hareket Durumu 
+00361 [P10] 0 Hareketsiz 
+00362 [P10] 1 Hareketli 
+00363 [P10]  
+00364 [P10]  
+00365 [P10]  
+00366 [P10] 
+00367 [P11] ===== PAGE 11 =====
+00368 [P11]  
+00369 [P11] 11 
+00370 [P11]  
+00371 [P11]  
+00372 [P11] Şekil 4: Nesnelerin Tamamının Görüntü Karesi İçinde Olmaması Durumunda Etiketleme Yönergesi 
+00373 [P11]  
+00374 [P11] ● Şekil 5’te örneklendiği üzere başka bir objenin arkasında olması sebebi ile bir kısmı görünen 
+00375 [P11] insanlar ve taşıtların da tespit edilebilmesi beklenmektedir. 
+00376 [P11]  
+00377 [P11]  
+00378 [P11] Şekil 5: Nesnelerin Görüntü Karesi İçinde Bulunma Durumları 
+00379 [P11]  
+00380 [P11] ● Bisiklet ve motosiklet sürücüleri “insan” olarak etiketlenmemelidir. Taşıt ve sürücüsü bir 
+00381 [P11] bütün olarak sadece “taşıt” etiketi ile etiketlenmelidir. 
+00382 [P11] ● Scooter, sürücüsü olmadığı zamanlarda taşıt, sürücüsü olduğu zamanlarda ise insan olarak 
+00383 [P11] etiketlenmelidir. 
+00384 [P11] ● Hava aracının uçuşu sırasında kamera sürekli hareket halinde olduğundan, sabit taşıt 
+00385 [P11] nesneleri de görüntü üzerinde hareketliymiş gibi algılanabilir. Yarışmacıların, bir taşıtın 
+00386 [P11] gerçekten mi hareket ettiğini yoksa sadece kameranın hareketinden dolayı mı yer  
+00387 [P11] değiştirdiğini ayırt edebilecek yöntemler geliştirmeleri gerekmektedir. 
+00388 [P11] 
+00389 [P11] 
+00390 [P12] ===== PAGE 12 =====
+00391 [P12]  
+00392 [P12] 12 
+00393 [P12]  
+00394 [P12] ● Şekil 6’da hareketli ve hareketsiz taşıt nesnelerini örnek olarak gösterilmiştir. 
+00395 [P12]  
+00396 [P12] Şekil 6: Ardışık İki Karede Hareketli ve Hareketsiz Taşıt Tespiti 
+00397 [P12]  
+00398 [P12] 
+00399 [P12] 
+00400 [P13] ===== PAGE 13 =====
+00401 [P13]  
+00402 [P13] 13 
+00403 [P13]  
+00404 [P13] 2.1.2. UAP ve UAI Tespiti 
+00405 [P13] ● Şekil 7 ve Şekil 8 ile görselleştirilen Uçan Araba Park (UAP) ve Uçan Ambulans İniş 
+00406 [P13] (UAİ) alanları 4,5 metre çapında birer daire ile belirtilmektedir. 
+00407 [P13] ● Aşağıda yer alan ve önceki yıllarda kullanılan UAP ve UAİ görselleri temsilidir. 
+00408 [P13] Yarışmada kullanılacak olan UAP ve UAİ görüntüleri örnek veri seti olarak yarışmacılarla 
+00409 [P13] paylaşılacaktır.  
+00410 [P13]  
+00411 [P13]  
+00412 [P13] Şekil 7: UAP Alan Bilgileri 
+00413 [P13]  
+00414 [P13] Şekil 8: UAİ Alan Bilgileri 
+00415 [P13]  
+00416 [P13] ● UAP ve UAİ tespit edilmesinin ardından iniş durumunun da bildirilmesi gerekmektedir. 
+00417 [P13] UAP ve UAİ alanlarının iniş durumunun uygun olup olmaması, bu alanlarının üzerinde 
+00418 [P13] herhangi bir cisim bulunup bulunmaması ile ilişkilidir. Alanların üzerinde taşıt ve insa n 
+00419 [P13] gibi nesne tespiti yapılan veya nesne tespiti yapılamayan herhangi bir nesne bulunduğu 
+00420 [P13] takdirde bu alan iniş için uygun değildir (Şekil 10). 
+00421 [P13] ● UAP ve UAİ sınıf numaralandırmaları ve iniş durumu bilgileri  Tablo 4’de belirtilmiştir. 
+00422 [P13] İniş durumu ID bilgileri Tablo 5’te gösterilmiştir. 
+00423 [P13]  
+00424 [P13]  
+00425 [P13]  
+00426 [P13] 
+00427 [P13] 
+00428 [P14] ===== PAGE 14 =====
+00429 [P14]  
+00430 [P14] 14 
+00431 [P14]  
+00432 [P14] Tablo 4: UAP ve UAİ Sınıf Bilgilerini İçeren Tablo 
+00433 [P14]  
+00434 [P14] Sınıf 
+00435 [P14]  
+00436 [P14] Sınıf 
+00437 [P14] ID 
+00438 [P14]  
+00439 [P14] İniş 
+00440 [P14] Durumunun 
+00441 [P14] Alabileceği 
+00442 [P14] Değerler 
+00443 [P14]  
+00444 [P14] Hareket 
+00445 [P14] Durumunun 
+00446 [P14] Alabileceği 
+00447 [P14] Değerler 
+00448 [P14]  
+00449 [P14] Detay 
+00450 [P14] Uçan Araba 
+00451 [P14] Park (UAP) 
+00452 [P14] Alanı 
+00453 [P14]  
+00454 [P14] 2 
+00455 [P14]  
+00456 [P14] 0,1 
+00457 [P14]  
+00458 [P14] -1 
+00459 [P14] Uçan arabanın park edebileceğini gösteren 
+00460 [P14] işaretin bulunduğu alandır. Şekil 6’da uçan araba 
+00461 [P14] park alanı için temsili figür belirtilmiştir. 
+00462 [P14] Uçan 
+00463 [P14] Ambulans 
+00464 [P14] İniş (UAİ) 
+00465 [P14] Alanı 
+00466 [P14]  
+00467 [P14] 3 
+00468 [P14]  
+00469 [P14] 0,1 
+00470 [P14]  
+00471 [P14] -1 
+00472 [P14] Uçan ambulansın iniş yapabileceğini gösteren 
+00473 [P14] işaretin bulunduğu alandır. Şekil 7’te uçan 
+00474 [P14] ambulans iniş alanı için temsili figür belirtilmiştir. 
+00475 [P14]  
+00476 [P14] Tablo 5: İniş Durumu Değerleri 
+00477 [P14]      İniş Durum 
+00478 [P14] ID 
+00479 [P14] İniş Durumu 
+00480 [P14] 0 Uygun Değil 
+00481 [P14] 1 Uygun 
+00482 [P14] -1 İniş Alanı Değil 
+00483 [P14]  
+00484 [P14] ● UAP ve UAİ alanları da tıpkı taşıt ve insan nesneleri gibi tespit edilirken alanların bir 
+00485 [P14] kısmının görüntü karesinde olması tespit için yeterlidir. Fakat iniş durumunun “uygun” 
+00486 [P14] olabilmesi için UAP ve UAİ alanlarının tamamının kare içinde bulunması gerekmektedir. 
+00487 [P14] Şekil 9’da örnek olarak verilen resimde UAİ alanı nesne olarak tespit edilmeli ve iniş 
+00488 [P14] durumu uygun değil olarak belirtilmelidir. 
+00489 [P14]  
+00490 [P14] Şekil 9: Nesnenin Tamamının Görüntü Karesi İçinde Olmaması Durumu 
+00491 [P14] 
+00492 [P14] 
+00493 [P15] ===== PAGE 15 =====
+00494 [P15]  
+00495 [P15] 15 
+00496 [P15]  
+00497 [P15]  
+00498 [P15] Şekil 10: UAP ve UAİ Alanlarının Üzerinde Herhangi Bir Cisim Olması Durumu  
+00499 [P15] (Bu örnekte alan üzerinde iki insan ve yerde serili bir mont bulunmaktadır.) 
+00500 [P15] ● UAP ve UAİ alanlarının üzerinde insan ve taşıt nesneleri var ise o nesneler de ayrıca 
+00501 [P15] tespit edilmelidir. 
+00502 [P15] ● Çekim açısına bağlı olarak alana yakın cisimler alanın üstünde olmasa bile öyleymiş gibi 
+00503 [P15] görülebilmektedir ( Şekil 11). Bu yanıltıcı durumda olması gereken iniş durumu, “inişe 
+00504 [P15] uygun değildir” olmalıdır. 
+00505 [P15]  
+00506 [P15] Şekil 11: Alanların Yanında Cisim Bulunması Durumu 
+00507 [P15] 2.1.3. Algoritma Çalışma Şartları 
+00508 [P15] ● Yarışmacılar sunucu ile bağlantı kurup istek gönderdiklerinde bir adet görüntü karesi 
+00509 [P15] alacaklardır. 
+00510 [P15] ● Her görüntü karesinde tespit ettikleri nesnelerin bilgisini istenen formatta sunucuya 
+00511 [P15] yollayacaklardır. 
+00512 [P15] ● Yarışmacılar, sırası ile gönderilen video görüntülerinden herhangi birine sonuç 
+00513 [P15] göndermeden sıradaki karenin alınması için istek gönderemeyeceklerdir. Bu sebeple 
+00514 [P15] tüm görüntü karelerinin toplu olarak indirilmesi mümkün değildir. 
+00515 [P15] ● Her görüntü karesine 1 adet sonuç yollanmalıdır, aynı kare için birden çok sonuç yollanır 
+00516 [P15] ise ilk yollanan sonuç değerlendirmeye alınacaktır. 
+00517 [P15] ● Bir görüntü karesi için belirlenen limit değerden fazla sonuç yollayan takımların 
+00518 [P15] bulunulan oturum içerisinde sonuç gönderme kabiliyetleri belirli bir süreliğine 
+00519 [P15] 
+00520 [P15] 
+00521 [P16] ===== PAGE 16 =====
+00522 [P16]  
+00523 [P16] 16 
+00524 [P16]  
+00525 [P16] engellenebilir. Yarışmacıların her görüntü karesi için gönderdikleri tahmin sayısını takip 
+00526 [P16] etmeleri gerekmektedir. 
+00527 [P16] 2.2. İkinci Görev: Pozisyon Tespiti 
+00528 [P16] İkinci görevde hava aracının konumlandırma sisteminin kullanılamaz veya güvenilemez hale 
+00529 [P16] geldiği durumlar simüle edilecek ve sadece görüntü verileri üzerinden pozisyon kestirimi 
+00530 [P16] yapılması beklenecektir. Böylelikle yaşanabilecek herhangi bir olumsuz duruma karşın hava 
+00531 [P16] aracının görev yapabilme kabiliyeti arttırılmış olacaktır. Bu görevin hangi şartlarda ve 
+00532 [P16] yarışmanın hangi aşamalarında yapılacağı bu dokümanın ilerleyen bölümlerinde 
+00533 [P16] açıklanacaktır. 
+00534 [P16] 2.2.1. Pozisyon Tespiti 
+00535 [P16] ● Yarışmacılar geliştirdikleri pozisyon kestirimi algoritmaları ile verilen kamera 
+00536 [P16] görüntülerini kullanarak hava aracının referans koordinat sistemindeki pozisyonunu 
+00537 [P16] kestireceklerdir. 
+00538 [P16] ● Her oturumda yarışmacılara verilecek videonun ilk kare lerine ait yer değiştirme bilgisini 
+00539 [P16] kullanarak x, y, z eksenlerindeki hareket yönlerini belirleyebileceklerdir. 
+00540 [P16] ● Referans koordinat sisteminde ilk pozisyon bilgisi x0=0.00 [m], y0=0.00 [m], z0=0.00 [m] 
+00541 [P16] şeklinde olacaktır. 
+00542 [P16] ● Pozisyon kestirimi yapılacak oturumlarda kamera açısı  yeryüzüne bakacak şekilde 70-
+00543 [P16] 90 derece aralığında olacaktır. 
+00544 [P16] ● Hava aracının kamera parametre bilgileri yarışmacılarla paylaşılacaktır. 
+00545 [P16] ● Yarışmacıların geliştirecekleri sistem konusunda herhangi bir kısıtlama 
+00546 [P16] bulunmamaktadır. Geliştirdikleri algoritmalar, öğrenen modelleri kullanabileceği gibi 
+00547 [P16] matematiksel temellere dayanan sistemlerden de faydalanabilir. 
+00548 [P16] ● Şekil 13’de referans ve kestirim pozisyon bilgisinin referans koordinat sisteminde 
+00549 [P16] çizdirilmiş örneği bulunmaktadır. Referans ve kestirim pozisyon bilgileri kullanılarak 
+00550 [P16] yarışmacıların hatası hesaplanacaktır. Bu hata miktarının büyüklüğü yarışmacıların bu 
+00551 [P16] görevden aldığı puan ile ilişkili olacaktır. Başlık 9.2’de puanlama açıklanmaktadır. 
+00552 [P16]  
+00553 [P16]  
+00554 [P16]  
+00555 [P16]  
+00556 [P16]  
+00557 [P16]  
+00558 [P16]  
+00559 [P16]  
+00560 [P16] 
+00561 [P17] ===== PAGE 17 =====
+00562 [P17]  
+00563 [P17] 17 
+00564 [P17]  
+00565 [P17]  
+00566 [P17]  
+00567 [P17] Şekil 12: Referans ve Kestirim Pozisyon Bilgisi Örneği 
+00568 [P17]  
+00569 [P17]  
+00570 [P17] Şekil 13: Referans ve Kestirim Pozisyon Bilgileri Kullanılarak Hesaplanan Hata 
+00571 [P17]  
+00572 [P17] ● Şekil 13 ’te referans ve kestirim pozisyon bilgileri kullanılarak hesaplanan hatanın 
+00573 [P17] görselleştirilmiş hali bulunmaktadır. Şekilde gözüktüğü üzere x , y ve  z eksenlerindeki 
+00574 [P17] hata miktarları görselleştirilmiştir. 
+00575 [P17]  
+00576 [P17] 2.2.2. Algoritma Çalışma Şartları 
+00577 [P17] ● Yarışmacılar sunucuya istek gönderdiğinde video karesinin yanı sıra, bu kare ile ilgili 
+00578 [P17] Tablo 6’te verilen bilgileri de alacaklardır. 
+00579 [P17] 
+00580 [P17] 
+00581 [P18] ===== PAGE 18 =====
+00582 [P18]  
+00583 [P18] 18 
+00584 [P18]  
+00585 [P18] Tablo 6: Yarışmacıların Sunucu İsteği Sonrasında Alacağı Bilgiler 
+00586 [P18] Başlık Detay 
+00587 [P18] Video Karesi Bilgisi Video Karesi alınırken ve sonuçlar yollanırken 
+00588 [P18] kullanılacak benzersiz isim 
+00589 [P18] Pozisyon Bilgisi - X Hava Aracının referans koordinat sistemindeki 
+00590 [P18] ilk görüntüye göre X eksenindeki metre cinsinden yer 
+00591 [P18] değiştirmesi 
+00592 [P18] Pozisyon Bilgisi - Y Hava Aracının referans koordinat sistemindeki 
+00593 [P18] ilk görüntüye göre Y eksenindeki metre cinsinden yer 
+00594 [P18] değiştirmesi 
+00595 [P18] Pozisyon Bilgisi- Z Hava Aracının referans koordinat sistemindeki 
+00596 [P18] ilk görüntüye göre Z eksenindeki metre cinsinden yer 
+00597 [P18] değiştirmesi 
+00598 [P18] Pozisyon Bilgisi- Sağlık Hava aracının pozisyon tespit sisteminin 
+00599 [P18] sağlıklı çalışıp çalışmadığını gösteren değer 
+00600 [P18]  
+00601 [P18] ● Sağlık değeri 1 ise yarışmacının kendi geliştirdiği algoritma ile kestirdiği pozisyon 
+00602 [P18] bilgisini gönderebileceği gibi s unucudan aldı ğı referans değeri de değiştirmeden 
+00603 [P18] gönderebilir. Bu yarışmacının vereceği bir karardır. 
+00604 [P18] ● Sağlık değeri 0 ise yarışmacının kendi geliştirdiği algoritma ile kestirdiği pozisyon 
+00605 [P18] bilgisini sunucuya göndermesi gerekmektedir. 
+00606 [P18] ● Oturumlarda yarışmacılar sunucudan aldıkları toplam 5 dakikalık (toplam 2250 kare) 
+00607 [P18] videonun ilk 1 dakikasında (450 kare) uçan arabanın referans koordinat sistemine göre 
+00608 [P18] pozisyon bilgisini sağlıklı olarak alacakları kesindir. 
+00609 [P18] ● Oturumun son 4 dakikasında (1800 kare) uçan arabanın pozisyon bilgisi sağlıksız 
+00610 [P18] durumuna geçebilir. Bu sağlıksız durumunun ne zaman başlayacağı ve ne kadar süre 
+00611 [P18] devam edeceği belirli olmayacaktır. 
+00612 [P18] ● Yukarıda yer alan süre ve görüntü karesi sayıları değişebilir. 
+00613 [P18] ● Şekil 15’te yarışmacılardan geliştirmesi beklenen sistem şeması görselleştirilmiştir. 
+00614 [P18] ● ‘Nesne Görseli’, oturum esnasında yarışmacılarla paylaşılacak tanımsız nesneleri ifade 
+00615 [P18] etmektedir. 
+00616 [P18] 2.3. Üçüncü Görev: Görüntü Eşleme 
+00617 [P18] Üçüncü görev, hava araçlarının daha önce tanımlanmamış nesneleri görsel veri 
+00618 [P18] üzerinden anlık olarak tanıma ve takip etme yeteneğini test etmektedir. Yarışma oturumunun 
+00619 [P18] 
+00678 [P21] ===== PAGE 21 =====
+00679 [P21]  
+00680 [P21] 21 
+00681 [P21]  
+00682 [P21] 3.1. Test Oturumu 
+00683 [P21] ● Yarışma öncesinde gerekli tüm hazırlıkların yapılabilmesi için 75 dakikalık bir oturum 
+00684 [P21] yapılacaktır. 
+00685 [P21] ● Bu oturumun amacı yarışmacıların donanım kurulumlarını yapmalarıdır. 
+00686 [P21] ● Yarışma şartlarını en iyi şekilde test edebilmeleri için 2 dakikalık (900 video karesi) bir 
+00687 [P21] video sunucudan yayınlanacaktır. 
+00688 [P21] ● Yarışmacıların bu test videosunu uygun şekilde aldığı ve sonuçlarını uygun şekilde 
+00689 [P21] yolladığı yarışmayı düzenleyen teknik ekip tarafından test edilecek ve geri bildirim 
+00690 [P21] verilecektir. 
+00691 [P21] ● Yarışmacıların test oturumunda yollamış oldukları sonuçların puanlandırmada etkisi 
+00692 [P21] olmayacaktır. 
+00693 [P21] 3.2. Yarışma Oturumları 
+00694 [P21] ● 4 yarışma oturumu yapılacaktır. 
+00695 [P21] ● Bu oturumların her birinin toplam süresi 75 dakika olacaktır. 
+00696 [P21] ● Her oturumun ilk 15 dakikası yarışmacılara hazırlık için verilecektir. 
+00697 [P21] ● Sonraki 60 dakikalık süre yarışma için ayrılacaktır. 
+00698 [P21] ● Her oturumda 2250 video karesi verilecek ve bu karelerin işlenmesi sonucunda elde 
+00699 [P21] ettikleri sonuçları uygun formatta sunucuya göndermeleri istenecektir. 
+00700 [P21] ● Her bir oturumda yayınlanacak olan videonun bir teması bulunacaktır. Bu temalara 
+00701 [P21] örnek olarak “Güneşli”, “Zorlu Hava Şartları”, “Akşam”, “Deniz Üstü” verilebilir. 
+00702 [P21] Oturum temaları ile ilgili bilgi yarışma gününe kadar saklı tutulacaktır. 
+00703 [P21] ● Oturum süreleri ve kullanılan video uzunlukları değişebilmektedir. Bir değişiklik olması 
+00704 [P21] halinde yarışmacılar önceden bilgilendirilecektir. 
+00705 [P21] 4. TEKNİK SUNUM 
+00706 [P21] ● Yarışmacı takımlardan, yarışma oturumları esnasında bir sunum yapmaları 
+00707 [P21] beklenmektedir. 
+00708 [P21] ● Her takımdan bir adet İletişim Sorumlusu sunumu yapmak ile görevlendirilmelidir. 
+00709 [P21] ● Sunum süresi, takım başına 5 dakikadan uzun olmayacaktır. 
+00710 [P21] ● Her yarışma oturumunun başında, oturumda sunum yapacak takımlar duyurulacaktır. 
+00711 [P21] ● Sunumlar, 3 kişiden oluşan bir hakem heyetine sunulacaktır. 
+00712 [P21] ● Sunu sırasında veya sonrasında takım temsilcisine sorular yönetilebilir. 
+00713 [P21] ● Hazırlanan sunumlar, yarışmacılar tarafından TEKNOFEST Yarışmalar komitesi 
+00714 [P21] tarafından iletilecek tarihe kadar t3kys.com adresine yollanarak teslim edilmelidir. 
+00715 [P21] 
+00754 [P23] ===== PAGE 23 =====
+00755 [P23]  
+00756 [P23] 23 
+00757 [P23]  
+00758 [P23] ● Bir yarışma takımının yarışmada dereceye girebilmesi için Final Tasarım Raporu’nu 
+00759 [P23] teslim etmesi zorunludur. 
+00760 [P23] ● Rapor şablonu bozulmamak kaydı ile rapor içeriği veya uzunluğu konusunda bir 
+00761 [P23] kısıtlama yoktur. Final Tasarım Raporu, TEKNOFEST Yarışmalar komitesi tarafından 
+00762 [P23] iletilecek tarihte  t3kys.com adresine yollanarak teslim edilmelidir. 
+00763 [P23] 6. ÇEVRİMİÇİ YARIŞMA SİMÜLASYONU 
+00764 [P23] ● Ön Tasarım Raporu değerlendirmelerinden sonra, yarışma alanına gelecek takımların 
+00765 [P23] belirlenebilmesi için bir ön eleme yarışması yapılacaktır. 
+00766 [P23] ● Çevrimiçi Yarışma Simülasyonu’nda yarışmacılardan, geliştirdikleri modeller ile 
+00767 [P23] çevrimiçi ortamda paylaşılacak olan karelerdeki nesneleri tespit etmeleri ve hava 
+00768 [P23] aracının pozisyonunu kestirmeleri beklenmektedir. 
+00769 [P23] ● Çevrimiçi Yarışma Simülasyonu, birinci yarışma oturumu ile aynı kurallar ve tema ile 
+00770 [P23] yapılacaktır. 
+00771 [P23] ● Mayıs ayı  içerisinde Çevrimiçi Yarışma Simülasyonu ile ilgili ayrıntılı bilgi içeren 
+00772 [P23] doküman yarışmacılar ile paylaşılacaktır. 
+00773 [P23] ● Doküman ile duyurulacak olan başarı kriterinin altında kalan ve sunucuya hiç 
+00774 [P23] bağlanmayan takımlar bir sonraki aşamaya geçemeyecektir. 
+00775 [P23]  
+00776 [P23] 7. TAKIMLARIN YAZILIM VE DONANIM ÖZELLİKLERİ 
+00777 [P23] ● Her takım kendi yazılım ve donanım sisteminden sorumludur. Yarışma alanında 
+00778 [P23] herhangi bir yazılım ya da donanım (bilgisayar, mouse vs.) desteği sunulmayacaktır. 
+00779 [P23] ● İhtiyaç duyulacak her donanım (adaptör, mouse, klavye vs.) ve yazılıma sahip olarak 
+00780 [P23] yarışmaya katılım sağlanması beklenmektedir. 
+00781 [P23] ● İstenilen işletim sistemi kullanılabilir. 
+00782 [P23] ● Takımlar istedikleri platformda ve programlama dillerinde geliştirme yapabilir. 
+00783 [P23] ● Yarışmacılardan saniyede 1 görüntü karesi işleyebilecek donanıma sahip olmaları 
+00784 [P23] yeterli olacaktır. 
+00785 [P23] ● Algoritmanın çalışma hızı, bir puanlandırma kriteri değildir. Bu sebeple donanımların 
+00786 [P23] güçlü ve zayıf olması yarışmanın seyrine etki etmemektedir. 
+00787 [P23] ● Yarışma platformu, yarışmacıların kullanacakları donanımların güçlü ya da zayıf 
+00788 [P23] olmasının yarışmanın seyrine etki etmeyecek şekilde hazırlanacaktır. 
+00789 [P23]  
+00790 [P23] 
+00791 [P24] ===== PAGE 24 =====
+00792 [P24]  
+00793 [P24] 24 
+00794 [P24]  
+00795 [P24] 8. YARIŞMA SIRASINDA SUNUCU İLE BAĞLANTI 
+00796 [P24] ● Yarışma sırasında takımlara, yarışma sunucunun da içinde bulunduğu yerel ağa 
+00797 [P24] bağlanabilmeleri için bir ethernet kablosu sağlanacaktır. Her takım bu ethernet kablosu 
+00798 [P24] aracılığı ile yarışma ağına yalnızca tek bir ip adresi ile bağlanmalıdır. Yarışma sırasında  
+00799 [P24] takımlara birer ip adresi belirtilecek ve sisteme yalnızca belirtilen ip adresleri üzerinden 
+00800 [P24] bağlantıya izin verilecektir. 
+00801 [P24] ● Yarışma sunucusunun adresi yarışma günü belirlenecektir. Bu adres örnek olarak 
+00802 [P24] http://127.0.0.25:5000 formatında olacaktır. Sunucu ile yapılacak olan tüm 
+00803 [P24] haberleşmeler API mantığı ile JSON formatında olacaktır. 
+00804 [P24] ● Yarışma anında kullanılacak API adres bilgileri  yarışma ortamında test oturumu 
+00805 [P24] öncesinde yarışmacılar ile paylaşılacaktır. 
+00806 [P24] ● Yarışma sırasında takımlar bir videoya ait görüntü karelerinin üzerinde şartnamede 
+00807 [P24] belirtilen nesnelerin tespitini yapacaklar, gerekli koşullar sağlandığında da pozisyon 
+00808 [P24] kestirimi yapacaklardır. Yarışmacılara videolar verilmeyecek, bu videolardan 7.5 fps ile 
+00809 [P24] kaydedilmiş görüntü listesi verilecektir. Bu liste Şekil 17 ile gösterilen JSON formatında 
+00810 [P24] olup içerisinde bulunacak bilgiler aşağıdaki gibi olacaktır: 
+00811 [P24] ○ url: Video karesi id’sinin benzersiz url’i 
+00812 [P24] ○ image_url: Video karesi görselinin bulunduğu url 
+00813 [P24] ○ video_name: Video karesinin alındığı videonun adı ya da numarası 
+00814 [P24] ○ session: Oturumu belirten url 
+00815 [P24] ○ translation_x: Hava Aracının referans koordinat sistemindeki ilk görüntüye göre 
+00816 [P24] X eksenindeki metre cinsinden yer değiştirmesi 
+00817 [P24] ○ translation_y: Hava Aracının referans koordinat sistemindeki ilk görüntüye göre 
+00818 [P24] Y eksenindeki metre cinsinden yer değiştirmesi 
+00819 [P24] ○ translation_z: Hava Aracının referans koordinat sistemindeki ilk görüntüye göre 
+00820 [P24] Z eksenindeki metre cinsinden yer değiştirmesi 
+00821 [P24] ○ gps_health_status: Hava aracının pozisyon tespit sisteminin sağlıklı çalışıp 
+00822 [P24] çalışmadığını gösteren değer. 
+00823 [P24] ● Yarışmacılar, yarışma başladıktan sonra yarışma sunucusunda n aşağıdaki örneğe 
+00824 [P24] benzer bir liste alacaklardır. 
+00825 [P24]  
+00826 [P24] 
+00827 [P25] ===== PAGE 25 =====
+00828 [P25]  
+00829 [P25] 25 
+00830 [P25]  
+00831 [P25]  
+00832 [P25] Şekil 16: Görsel Bilgileri 
+00833 [P25]  
+00834 [P25] ● Takımlar bir resmi işlemeyi bitirdikten sonra bu resimde buldukları nesneleri ve hava 
+00835 [P25] aracı pozisyonunu sunucuya bildirmeleri gerekmektedir. Sunucuya bildirilmeyen 
+00836 [P25] cevaplar geçersiz sayılacaktır. Sonuçlar her bir resim için ayrı ayrı gönderilmelidir. 
+00837 [P25] ● Tespit edilen nesneleri sunucuya bildirmek için tespit edilen nesne konumları, 
+00838 [P25] 
+00839 [P25] 
+00840 [P26] ===== PAGE 26 =====
+00841 [P26]  
+00842 [P26] 26 
+00843 [P26]  
+00844 [P26] sınıflar ve hava aracının konumu haberleşme dokümanında belirtilecek olan adrese 
+00845 [P26] gönderilmelidir. Yarışmacıların gönderecekleri Şekil 17 ile formatı gösterilen JSON 
+00846 [P26] dosyasında bulunması gereken bilgiler şunlardır: 
+00847 [P26] ● id: Gönderilen tahminin id’si 
+00848 [P26] ● user: Kullanıcının bilgilerini içeren url 
+00849 [P26] ● frame: Video karesi id’sinin benzersiz url’i 
+00850 [P26] ○ detected_objects: Tespit edilen nesnelerin konumlarını içeren dizi. 
+00851 [P26] ● cls: Tespit edilen nesnenin sınıfı (“0”, “1”, “2”, “3”) 
+00852 [P26] ● landing_status: İniş durumunun uygun olup olmadığını içeren bilgi 
+00853 [P26] (“-1”, “0”, “1”) 
+00854 [P26] ● motion_status: Hareket durumunu içeren bilgi (“-1”, “0”, “1”) 
+00855 [P26] ● top_left_x: Tespit edilen nesneyi içine alan en küçük dörtgenin sol üst 
+00856 [P26] köşesinin resmin sol kenarına olan piksel cinsinden uzaklığı 
+00857 [P26] ● top_left_y: Tespit edilen nesneyi içine alan en küçük dörtgenin sol üst 
+00858 [P26] köşesinin resmin üst kenarına olan piksel cinsinden uzaklığı 
+00859 [P26] ● bottom_right_x: Tespit edilen nesneyi içine alan en küçük dörtgenin sağ 
+00860 [P26] alt köşesinin resmin sol kenarına olan piksel cinsinden uzaklığı 
+00861 [P26] ● bottom_right_y: Tespit edilen nesneyi içine alan en küçük dörtgenin sağ 
+00862 [P26] alt köşesinin resmin üst kenarına olan piksel cinsinden uzaklığı 
+00863 [P26]  
+00864 [P26] ○  detected_translations: Tespit edilen yer değiştirme bilgisini içeren dizi. 
+00865 [P26] ● translation_x: Hava Aracının referans koordinat sistemindeki ilk 
+00866 [P26] görüntüye göre X eksenindeki metre cinsinden yer değiştirmesi 
+00867 [P26] ● translation_y: Hava Aracının referans koordinat sistemindeki ilk 
+00868 [P26] görüntüye göre Y eksenindeki metre cinsinden yer değiştirmesi 
+00869 [P26] ● translation_z: Hava Aracının referans koordinat sistemindeki ilk 
+00870 [P26] görüntüye göre Z eksenindeki metre cinsinden yer değiştirmesi 
+00871 [P26]  
+00872 [P26] ○  detected_undefined_objects: Tespit edilen tanımsız nesnelerin konumlarını 
+00873 [P26] içeren dizi. 
+00874 [P26]  
+00875 [P26] ● object_id: Tespit edilen nesnenin ID’si 
+00876 [P26] ● top_left_x: Tespit edilen nesneyi içine alan en küçük dörtgenin sol üst 
+00877 [P26] köşesinin resmin sol kenarına olan piksel cinsinden uzaklığı 
+00878 [P26] ● top_left_y: Tespit edilen nesneyi içine alan en küçük dörtgenin sol üst 
+00879 [P26] 
+00880 [P27] ===== PAGE 27 =====
+00881 [P27]  
+00882 [P27] 27 
+00883 [P27]  
+00884 [P27] köşesinin resmin üst kenarına olan piksel cinsinden uzaklığı 
+00885 [P27] ● bottom_right_x: Tespit edilen nesneyi içine alan en küçük dörtgenin sağ 
+00886 [P27] alt köşesinin resmin sol kenarına olan piksel cinsinden uzaklığı 
+00887 [P27] ● bottom_right_y: Tespit edilen nesneyi içine alan en küçük dörtgenin sağ 
+00888 [P27] alt köşesinin resmin üst kenarına olan piksel cinsinden uzaklığı 
+00889 [P27]  
+00890 [P27] Şekil 17: JSON Formatı 
+00891 [P27]  
+00892 [P27] 
+00893 [P27] 
+00894 [P28] ===== PAGE 28 =====
+00895 [P28]  
+00896 [P28] 28 
+00897 [P28]  
+00898 [P28] Şekil 16 ve Şekil 17’ de ifade edilen json formatı yarış mada kullanılacak olan formatın taslak 
+00899 [P28] halidir. Yarışmada kullanılacak format yarışmacılar ile paylaşılacaktır. 
+00900 [P28] 9. PUANLAMA 
+00901 [P28] Tablo 7: Genel Yarışma Puanlandırması 
+00902 [P28] Puan Türü Puan Oranı 
+00903 [P28] Birinci Görev %25 
+00904 [P28] İkinci Görev %40 
+00905 [P28] Üçüncü Görev %25 
+00906 [P28] Final Tasarım Raporu %5 
+00907 [P28] Yarışma Sunumu %5 
+00908 [P28] Toplam Puan %100 
+00909 [P28] 9.1. Birinci Görev Puanlama Kriteri 
+00910 [P28] ● Nesne tespitinin çalışma performansı Ortalama Kesinlik Değerlerinin Ortalaması 
+00911 [P28] (mean Average Precision, mAP) değerine göre belirlenecektir. mAP, Kesişimin 
+00912 [P28] Birleşime Oranı (Intersection Over Union, IoU) değeri üzerinden hesaplanır.  Bu oran, 
+00913 [P28] takımların buld uğu alan ( 𝑇𝑎ℎ𝑚𝑖𝑛 𝐸𝑑𝑖𝑙𝑒𝑛 𝐷ö𝑟𝑡𝑔𝑒𝑛) ile nesnenin gerçek alanını 
+00914 [P28] (𝐺𝑒𝑟ç𝑒𝑘 𝑅𝑒𝑓𝑒𝑟𝑎𝑛𝑠 𝐷ö𝑟𝑡𝑔𝑒𝑛) gösteren alan arasındaki eşleşme miktarını belirtir ( Şekil 
+00915 [P28] 18 ve Denklem 1). 
+00916 [P28]  
+00917 [P28]  
+00918 [P28] Denklem 1: IoU Formülü 
+00919 [P28] 𝐼𝑜𝑈 = 𝐺𝑒𝑟ç𝑒𝑘𝑅𝑒𝑓𝑒𝑟𝑎𝑛𝑠𝐷ö𝑟𝑡𝑔𝑒𝑛 ∩ 𝑇𝑎ℎ𝑚𝑖𝑛𝐸𝑑𝑖𝑙𝑒𝑛𝐷ö𝑟𝑡𝑔𝑒𝑛
+00920 [P28] 𝐺𝑒𝑟ç𝑒𝑘𝑅𝑒𝑓𝑒𝑟𝑎𝑛𝑠𝐷ö𝑟𝑡𝑔𝑒𝑛 ∪ 𝑇𝑎ℎ𝑚𝑖𝑛𝐸𝑑𝑖𝑙𝑒𝑛𝐷ö𝑟𝑡𝑔𝑒𝑛 
+00921 [P28]  
+00922 [P28]  
+00923 [P28] Şekil 18: IoU Formül Gösterimi 
+00924 [P28] 
+00925 [P29] ===== PAGE 29 =====
+00926 [P29]  
+00927 [P29] 29 
+00928 [P29]  
+00929 [P29] Yöntemlerin değerlendirilmesinde kullanılacak mAP metriği klasik nesne tespiti yöntemlerinin 
+00930 [P29] değerlendirilmesinde kullanıldığı gibi olacaktır. Ek olarak, iniş durumunun doğru tespit 
+00931 [P29] edilemediği durumlarda ilgili sınıf için ortalama kesinlik (AP) değeri olu msuz etkilenecektir.  
+00932 [P29] Hareket durumunun doğru tespit edilemediği durumlarda ilgili sınıf için ortalama kesinlik (AP) 
+00933 [P29] değeri olumsuz etkilenecektir.  
+00934 [P29] mAP metriğinin hesaplanmasında kullanılan 𝑇𝑎ℎ𝑚𝑖𝑛 𝐸𝑑𝑖𝑙𝑒𝑛 𝐷ö𝑟𝑡𝑔𝑒𝑛 bölgesinin 𝐼𝑜𝑈 eşik 
+00935 [P29] değeri 0.5’tir. 
+00936 [P29] 9.1.1. Birinci Görev Örnek Puanlama Durumları 
+00937 [P29] Örnek 1: 
+00938 [P29] Tablo 8: Örnek 1 Tablo 
+00939 [P29] Gerçek Sınıf İnsan 
+00940 [P29] Tespit Edilen Sınıf İnsan 
+00941 [P29] Tespit İçin Gönderilen Dörtgen Sayısı 1 
+00942 [P29] Tespit Edilen Alanların Iou Değerleri 0.63 
+00943 [P29] Tespit Edilen İniş Değerleri -1 
+00944 [P29] Gerçek İniş Değeri -1 
+00945 [P29] Açıklama: Tabloda gösterilen örnekte yarışmacı, insan sınıfı için AP değerini arttıracak şekilde 
+00946 [P29] puan alır. 
+00947 [P29]  
+00948 [P29] Örnek 2: 
+00949 [P29] Tablo 9: Örnek 2 Tablo 
+00950 [P29] Gerçek Sınıf İnsan 
+00951 [P29] Tespit Edilen Sınıf Taşıt 
+00952 [P29] Tespit İçin Gönderilen Dörtgen Sayısı 1 
+00953 [P29] Tespit Edilen Alanların Iou Değerleri 0.66 
+00954 [P29] Tespit Edilen İniş Değerleri -1 
+00955 [P29] Gerçek İniş Değeri -1 
+00956 [P29] Açıklama: Tabloda gösterilen örnekte yarışmacı, insan sınıfı için AP değerini düşürecek 
+00957 [P29] şekilde puan alır. 
+00958 [P29]  
+00959 [P29] Örnek 3: 
+00960 [P29] 
+00961 [P30] ===== PAGE 30 =====
+00962 [P30]  
+00963 [P30] 30 
+00964 [P30]  
+00965 [P30] Tablo 10: Örnek 3 Tablo 
+00966 [P30] Gerçek Sınıf İnsan 
+00967 [P30] Tespit Edilen Sınıf İnsan 
+00968 [P30] Tespit İçin Gönderilen Dörtgen Sayısı 1 
+00969 [P30] Tespit Edilen Alanların Iou Değerleri 0.42 
+00970 [P30] Tespit Edilen İniş Değerleri -1 
+00971 [P30] Gerçek İniş Değeri -1 
+00972 [P30] Açıklama: Tabloda gösterilen örnekte yarışmacı, sınıfı ve iniş değerlerini doğru tespit etmesine 
+00973 [P30] rağmen tespit edilen alanın IoU değeri 0.5’ten küçük olduğundan bu örnekte insan sınıfı için AP 
+00974 [P30] değerini düşürecek şekilde puan alır. 
+00975 [P30]  
+00976 [P30] Örnek 4: 
+00977 [P30] Tablo 11: Örnek 4 Tablo 
+00978 [P30] Gerçek Sınıf Taşıt 
+00979 [P30] Tespit Edilen Sınıf Taşıt 
+00980 [P30] Tespit İçin Gönderilen Dörtgen Sayısı 3 
+00981 [P30] Tespit Edilen Alanların Iou Değerleri 0.85, 0.61, 0.54 
+00982 [P30] Tespit Edilen İniş Değerleri -1, -1, -1 
+00983 [P30] Gerçek İniş Değeri -1 
+00984 [P30] Açıklama: Tabloda gösterilen örnekte yarışmacı, bütün tespitler IoU  eşik değerinden büyük 
+00985 [P30] olmasına rağmen birden fazla tespit gönderdiğinden taşıt sınıfı için 1 kez (0.85 IoU değerli tespit 
+00986 [P30] için) AP değerini arttıracak şekilde puan alırken 2 kez (0.61 ve 0.54 IoU değerli tespitler için) AP 
+00987 [P30] değerini düşürecek şekilde puan alır. Toplamda yarışmacının taşıt sınıfı için bu örnekte AP 
+00988 [P30] değeri düşecek şekilde etkilenir. 
+00989 [P30] Örnek 5: 
+00990 [P30] Tablo 12: Örnek 5 Tablo 
+00991 [P30] Gerçek Sınıf UAP 
+00992 [P30] Tespit Edilen Sınıf UAP 
+00993 [P30] Tespit İçin Gönderilen Dörtgen Sayısı 1 
+00994 [P30] Tespit Edilen Alanların Iou Değerleri 0.91 
+00995 [P30] Tespit Edilen İniş Değerleri 1 
+00996 [P30] Gerçek İniş Değeri 0 
+00997 [P30] 
+00998 [P31] ===== PAGE 31 =====
+00999 [P31]  
+01000 [P31] 31 
+01001 [P31]  
+01002 [P31] Açıklama: Tabloda gösterilen örnekte yarışmacı, inişe uygun olmayan bir alanı inişe uygun 
+01003 [P31] olarak tespit ettiğinden UAP sınıfı için AP değerini düşürecek şekilde puan alır. 
+01004 [P31] Örnek 6: 
+01005 [P31] Tablo 13: Örnek 6 Tablo 
+01006 [P31] Gerçek Sınıf Taşıt 
+01007 [P31] Tespit Edilen Sınıf Tespit yok 
+01008 [P31] Tespit İçin Gönderilen Dörtgen Sayısı 0 
+01009 [P31] Tespit Edilen Alanların Iou Değerleri - 
+01010 [P31] Tespit Edilen İniş Değerleri - 
+01011 [P31] Gerçek İniş Değeri -1 
+01012 [P31] Açıklama: Tabloda gösterilen örnekte yarışmacı, tespit etmesi gereken taşıt nesnesini tespit 
+01013 [P31] edilemediğinden bu örnekte taşıt sınıfı için AP değerini düşürecek şekilde puan alır. 
+01014 [P31] 9.2. İkinci Görev Puanlama Kriteri 
+01015 [P31] ● Hava aracının referans pozisyon bilgisi ile yarışmacıların geliştirdiği algoritmaların 
+01016 [P31] kestirdiği pozisyon bilgisi arasındaki ortalama hata kullanılarak bir puanlandırma 
+01017 [P31] yapılacaktır. 
+01018 [P31] ● Aşağıda, ikinci görev için kullanılacak hata hesaplama formülü Denklem 2’de 
+01019 [P31] gösterilmiştir. 
+01020 [P31]  
+01021 [P31] Denklem 2: Görev için Ortalama Hata Hesaplama Formülü 
+01022 [P31] 𝑂𝑟𝑡𝑎𝑙𝑎𝑚𝑎  𝑌𝑎𝑟𝚤ş𝑚𝑎𝑐𝚤 𝐻𝑎𝑡𝑎 = 𝐸
+01023 [P31] =  1
+01024 [P31] 𝑁 ∑ √(𝑥𝑖̂  − 𝑥𝑖)2  + (𝑦𝑖̂  − 𝑦𝑖)2 + (𝑧𝑖̂  − 𝑧𝑖)2 
+01025 [P31] 𝑁
+01026 [P31] 𝑖 = 1
+01027 [P31]  
+01028 [P31] ● 𝑥𝑖̂ , 𝑦𝑖̂, 𝑧𝑖̂ yarışmacının i. görsel için yollamış olduğu pozisyon kestirimi bilgisini ifade et-
+01029 [P31] mektedir. 𝑥𝑖, 𝑦𝑖 ve 𝑧𝑖 ise hava aracının mutlak doğru pozisyon bilgisini ifade etmektedir. 
+01030 [P31] ● Her oturum sonunda tüm takımların ikinci görevde yapmış oldukları hata miktarları ile 
+01031 [P31] yarışmacı takımın puanı hesaplanmaktadır. 
+01032 [P31] 9.3. Üçüncü Görev Puanlama Kriteri 
+01033 [P31] Üçüncü görevde puanlama olarak birinci yöntemdeki puan hesaplama yöntemi (mAP) 
+01034 [P31] kullanılacaktır. Detaylı bilgilendirme şartname revizyonlarında verilecektir. 
+01035 [P31]  
+01036 [P31] 

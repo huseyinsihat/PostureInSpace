@@ -1,0 +1,54 @@
+# Şartname klasörü - sadece lokal
+sartname/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Test coverage
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Models - büyük dosyalar
+models/*.pt
+models/*.pth
+models/*.onnx
+models/*.engine
+!models/README.md
+
+# Data - büyük dosyalar
+data/images/
+data/videos/
+data/train/
+data/val/
+data/test/
+!data/README.md
+
+# Logs
+*.log
+logs/
+
+# Temporary
+*.tmp
+*.bak
+temp/

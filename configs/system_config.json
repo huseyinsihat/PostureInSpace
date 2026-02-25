@@ -1,0 +1,20 @@
+{
+  "task1": {
+    "detection_confidence": 0.35,
+    "landing_iou_threshold": 0.001,
+    "motion_window_size": 7,
+    "motion_threshold_px": 8.0
+  },
+  "task2": {
+    "feature_detector": "ORB",
+    "transition_window": 12,
+    "fallback_damping": 0.9,
+    "max_vo_step_m": 4.0
+  },
+  "task3": {
+    "top_k_candidates": 3,
+    "confidence_threshold": 0.5,
+    "enable_fallback_scan": true,
+    "fallback_tile_sizes": [128, 192, 256]
+  }
+}

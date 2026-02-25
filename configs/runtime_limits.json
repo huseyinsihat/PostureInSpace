@@ -1,0 +1,6 @@
+{
+  "max_predictions_per_frame": 50,
+  "target_min_fps": 1.0,
+  "incoming_fps": 7.5,
+  "notes": "max_predictions_per_frame should be updated with official communication doc limits."
+}

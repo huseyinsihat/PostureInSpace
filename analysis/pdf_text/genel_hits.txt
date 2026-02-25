@@ -1,0 +1,27 @@
+P03 L00062: Tablo 3: UAP ve UAİ Sınıfları için İniş Durumu ID bilgileri ............................................................... 10
+P04 L00099: Şekil 1:  Örnek Taşıt, İnsan, UAP ve UAİ Alan 6
+P07 L00230: Görsel bir asistanın, Uçan Araba Park (UAP) ve Uçan Ambulans İniş (UAİ) alanlarını iniş için
+P07 L00231: uygun olup olmadığı, bu alanlarda herhangi bir nesnenin (insan, taşıt veya yabancı bir obje)
+P07 L00234: Şekil 1:  Örnek Taşıt, İnsan, UAP ve UAİ Alan
+P10 L00309: ● Uçan Araba Park (UAP) Alanı
+P10 L00311: ● Uçan Ambulans İniş (UAİ) Alanı
+P11 L00372: (UAP) Alanı
+P11 L00382: İniş (UAİ)
+P11 L00392: UAP ve UAİ alanlarının tespiti sonrasında iniş için uygunluk durumlarının tespit edilmesi
+P11 L00393: gerekmektedir. Örneğin UAP alanında insan, taşıt veya herhangi bir yabancı nesne bulunmuyorsa
+P11 L00394: bu alan iniş için uygun, herhangi bir nesne bulunuyorsa iniş için uygun değildir. İniş için uygunluk
+P11 L00399: görüntü karesi üzerinden hareketlilik kararı da üretebilirler. Buradaki sistemin tasarımı yarışmacı
+P11 L00402: Tablo 3: UAP ve UAİ Sınıfları için İniş Durumu ID bilgileri
+P11 L00404: 0 Uygun Değil
+P11 L00405: 1 Uygun
+P12 L00430: dakikalık uçuş kayıtlarından oluşacak ve her biri 2250 görüntü karesini içerecektir. Uçuş süreleri
+P12 L00431: ve verilecek görüntü kare sayısı değişkenlik gösterebilir.
+P13 L00470: konumunu JSON formatında yarışma sunucusuna göndermeleri gerekmektedir. Tespit edilen
+P13 L00475: Yarışma sırasında, ikinci görev özelinde, takımların yaptıkları pozisyon kestirimini JSON
+P13 L00481: JSON formatında yarışma sunucusuna göndermeleri gerekmektedir. Tespit edilen nesnelerin
+P15 L00543: kestirimi) için kullanılabilecek konum bilgisi bulunacaktır. Her video karesinin çekildiği anda hava
+P15 L00547: kadar ve teknik şartnameyle beraber paylaşılacak olan rapor formatına uygun olarak yarışma
+P16 L00600: Her takım 60’ar dakika süren oturumlarda sunucudan sırası ile video  kareleri çekecek, kendi
+P19 L00739: ve duygusal yönleriyle öğrencinin kişiliğinin bir bütün olarak gelişebilmesi için uygun
+P19 L00751: kaynaklı gecikmeler ve/veya aksaklıklardan TEKNOFEST Yarışmalar komitesi sorumlu
+P20 L00774: • Takım oluşturma sürecini tamamlayan katılımcılar, projelerine uygun yarışmaya

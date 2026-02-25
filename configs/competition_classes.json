@@ -1,0 +1,25 @@
+{
+  "competition_classes": {
+    "vehicle": 0,
+    "person": 1,
+    "UAP": 2,
+    "UAI": 3
+  },
+  "class_aliases": {
+    "person": "person",
+    "human": "person",
+    "pedestrian": "person",
+    "vehicle": "vehicle",
+    "car": "vehicle",
+    "bus": "vehicle",
+    "truck": "vehicle",
+    "train": "vehicle",
+    "motorcycle": "vehicle",
+    "bicycle": "vehicle",
+    "scooter": "vehicle",
+    "uap": "UAP",
+    "uai": "UAI",
+    "uap_alani": "UAP",
+    "uai_alani": "UAI"
+  }
+}
