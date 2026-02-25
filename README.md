@@ -1,5 +1,8 @@
-# Camera-Independent Biomechanical Posture Monitoring in Microgravity
-# Mikrogravitede Kamera-Bağımsız Biyomekanik Postür İzleme
+# Camera-Independent Posture Monitoring in Microgravity
+### Kamera-Bağımsız Mikrogravite Postür İzleme
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+[![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 
 [🇬🇧 English](#english) | [🇹🇷 Türkçe](#turkish)
 
@@ -10,60 +13,23 @@
 
 ### Overview
 
-A body-centric, rotation-invariant framework for scalable astronaut posture quantification using standard operational video. Eliminates camera orientation dependency through intrinsic coordinate transformations, enabling reliable biomechanical monitoring across heterogeneous recording conditions.
+Body-centric, rotation-invariant framework for astronaut posture quantification using standard ISS operational video. Eliminates camera orientation dependency through intrinsic coordinate transformations.
 
-### Problem Statement
+**Key Results:**
+- Analyzed 36.6 minutes of ISS footage
+- Camera rotation invariance validated (r ≈ 0.997)
+- Hardware-free solution using existing video infrastructure
 
-Microgravity disrupts gravitationally anchored postural control mechanisms. Conventional world-referenced video biomechanics fail in orbital environments where postural stability emerges from sensorimotor reorganization rather than external vertical alignment. No validated, camera-independent framework exists for systematic in-mission posture assessment.
+### Method
 
-### Approach
-
-**Body-Centric Modeling:**
-- Skeletal landmarks extracted via pose estimation
-- Intrinsic coordinate system defined by pelvis/shoulder geometry
-- Rotation-invariant biomechanical metrics computed per frame
-
-**Quantified Metrics:**
-- Trunk orientation and cervical deviation
-- Shoulder elevation and bilateral asymmetry
-- Temporal instability indices
-- Composite postural risk scoring
-
-**Validation:**
-- Empirically confirmed through 0°–360° camera rotation tests
-- Mean correlation r ≈ 0.997 across orientations
-- Analyzed 36.6 minutes of ISS operational footage
-
-### System Architecture
-
-```
-Video Input → Pose Estimation → Intrinsic Transform
-                                        ↓
-                    ┌───────────────────┴────────────────┐
-                    │                                    │
-              Trunk Metrics                    Shoulder Metrics
-              Cervical Angles                  Asymmetry Indices
-                    │                                    │
-                    └───────────────────┬────────────────┘
-                                        ↓
-                          Composite Risk Scoring
-                          Temporal Analysis
-```
-
-### Technical Stack
-
-- **Pose Estimation:** MediaPipe, OpenPose, or YOLO-Pose
-- **Processing:** NumPy, SciPy (geometric transformations)
-- **Analysis:** Pandas (temporal metrics), scikit-learn (normalization)
-- **Visualization:** Matplotlib, OpenCV
+1. **Pose Estimation** → Extract skeletal landmarks
+2. **Intrinsic Transform** → Body-centric coordinate system (pelvis/shoulder geometry)
+3. **Biomechanical Metrics** → Trunk, cervical, shoulder, asymmetry indices
+4. **Risk Assessment** → Temporal stability and composite scoring
 
 ### Installation
 
 ```bash
-python -m venv venv
-source venv/bin/activate  # Linux/Mac
-venv\Scripts\activate     # Windows
-
 pip install -r requirements.txt
 ```
 
@@ -72,36 +38,16 @@ pip install -r requirements.txt
 ```python
 from src.main import PostureAnalyzer
 
-# Initialize analyzer
-analyzer = PostureAnalyzer(
-    pose_model="mediapipe",
-    metrics=["trunk", "cervical", "shoulder", "asymmetry"]
-)
-
-# Process video
-results = analyzer.process_video(
-    video_path="iss_footage.mp4",
-    fps=30
-)
-
-# Get risk assessment
+analyzer = PostureAnalyzer(pose_model="mediapipe")
+results = analyzer.process_video("iss_footage.mp4")
 risk_scores = analyzer.compute_risk(results)
-temporal_stats = analyzer.analyze_stability(results)
 ```
 
-### Scientific Foundation
+### Applications
 
-**Key Capabilities:**
-- Hardware-free solution using existing video infrastructure
-- Operationally scalable for longitudinal monitoring
-- Supports evidence-based health risk mitigation
-- Applicable to current ISS and future deep-space missions
-
-**Applications:**
 - In-mission ergonomic monitoring
 - Postural adaptation tracking
-- Task-related biomechanical analysis
-- Pre/post-mission baseline comparison
+- Evidence-based health risk mitigation
 
 ---
 
@@ -110,60 +56,23 @@ temporal_stats = analyzer.analyze_stability(results)
 
 ### Genel Bakış
 
-Standart operasyonel video kullanarak ölçeklenebilir astronot postür ölçümlemesi için vücut odaklı, rotasyon-değişmez bir çerçeve. İçsel koordinat dönüşümleri yoluyla kamera oryantasyon bağımlılığını ortadan kaldırarak, heterojen kayıt koşullarında güvenilir biyomekanik izleme sağlar.
+Standart ISS operasyonel videosu ile astronot postür ölçümü için vücut odaklı, rotasyon-değişmez çerçeve. İçsel koordinat dönüşümleri ile kamera oryantasyon bağımlılığını ortadan kaldırır.
 
-### Problem Tanımı
+**Ana Sonuçlar:**
+- 36.6 dakika ISS görüntüsü analizi
+- Kamera rotasyon değişmezliği doğrulandı (r ≈ 0.997)
+- Mevcut video altyapısını kullanan donanım-bağımsız çözüm
 
-Mikrogravite, yerçekimine bağlı postüral kontrol mekanizmalarını bozar. Geleneksel dünya-referanslı video biyomekanik yöntemleri, postüral dengenin dışsal dikey hizalamadan ziyade sensörimotör yeniden organizasyondan kaynaklandığı orbital ortamlarda başarısız olur. Görev içi sistematik postür değerlendirmesi için doğrulanmış, kamera-bağımsız bir çerçeve mevcut değildir.
+### Metod
 
-### Yaklaşım
-
-**Vücut Odaklı Modelleme:**
-- Poz tahmini ile iskelet noktaları çıkarımı
-- Pelvis/omuz geometrisi ile tanımlı içsel koordinat sistemi
-- Kare başına rotasyon-değişmez biyomekanik metrikler
-
-**Ölçülen Metrikler:**
-- Gövde oryantasyonu ve servikal sapma
-- Omuz elevasyonu ve bilateral asimetri
-- Zamansal kararsızlık indeksleri
-- Bileşik postüral risk skorlaması
-
-**Doğrulama:**
-- 0°–360° kamera rotasyon testleri ile ampirik onay
-- Oryantasyonlar arası ortalama korelasyon r ≈ 0.997
-- 36.6 dakika ISS operasyonel görüntüsü analizi
-
-### Sistem Mimarisi
-
-```
-Video Girdi → Poz Tahmini → İçsel Dönüşüm
-                                   ↓
-                ┌──────────────────┴──────────────────┐
-                │                                     │
-          Gövde Metrikleri                  Omuz Metrikleri
-          Servikal Açılar                   Asimetri İndeksleri
-                │                                     │
-                └──────────────────┬──────────────────┘
-                                   ↓
-                      Bileşik Risk Skorlaması
-                      Zamansal Analiz
-```
-
-### Teknik Altyapı
-
-- **Poz Tahmini:** MediaPipe, OpenPose, veya YOLO-Pose
-- **İşleme:** NumPy, SciPy (geometrik dönüşümler)
-- **Analiz:** Pandas (zamansal metrikler), scikit-learn (normalizasyon)
-- **Görselleştirme:** Matplotlib, OpenCV
+1. **Poz Tahmini** → İskelet noktaları çıkarımı
+2. **İçsel Dönüşüm** → Vücut odaklı koordinat sistemi (pelvis/omuz geometrisi)
+3. **Biyomekanik Metrikler** → Gövde, servikal, omuz, asimetri indeksleri
+4. **Risk Değerlendirmesi** → Zamansal stabilite ve bileşik skorlama
 
 ### Kurulum
 
 ```bash
-python -m venv venv
-source venv/bin/activate  # Linux/Mac
-venv\Scripts\activate     # Windows
-
 pip install -r requirements.txt
 ```
 
@@ -172,62 +81,34 @@ pip install -r requirements.txt
 ```python
 from src.main import PostureAnalyzer
 
-# Analizör başlat
-analyzer = PostureAnalyzer(
-    pose_model="mediapipe",
-    metrics=["trunk", "cervical", "shoulder", "asymmetry"]
-)
-
-# Video işle
-results = analyzer.process_video(
-    video_path="iss_footage.mp4",
-    fps=30
-)
-
-# Risk değerlendirmesi
+analyzer = PostureAnalyzer(pose_model="mediapipe")
+results = analyzer.process_video("iss_footage.mp4")
 risk_scores = analyzer.compute_risk(results)
-temporal_stats = analyzer.analyze_stability(results)
 ```
 
-### Bilimsel Temel
+### Uygulama Alanları
 
-**Ana Yetenekler:**
-- Mevcut video altyapısını kullanan donanım-bağımsız çözüm
-- Uzunlamasına izleme için operasyonel ölçeklenebilirlik
-- Kanıt-tabanlı sağlık riski azaltımını destekleme
-- Mevcut ISS ve gelecek derin-uzay görevlerine uygulanabilirlik
-
-**Uygulama Alanları:**
 - Görev içi ergonomik izleme
 - Postüral adaptasyon takibi
-- Görev-ilişkili biyomekanik analiz
-- Görev öncesi/sonrası temel karşılaştırma
+- Kanıt-tabanlı sağlık riski azaltımı
 
 ---
 
-### 📁 Project Structure
+### 📁 Structure
 
 ```
-├── src/
-│   ├── pose_estimation/        # Skeletal landmark extraction
-│   ├── coordinate_transform/   # Intrinsic coordinate system
-│   ├── metrics/                # Biomechanical quantification
-│   └── utils/                  # Analysis tools
-├── models/                     # Pre-trained pose models
-├── data/                       # Sample datasets
-├── tests/                      # Unit tests
-├── configs/                    # Configuration files
-└── requirements.txt            # Dependencies
+├── src/                    # Core implementation
+├── models/                 # Pre-trained models
+├── data/                   # Datasets
+├── tests/                  # Unit tests
+└── configs/                # Configuration
 ```
 
 ### Citation
 
-If you use this framework in your research, please cite:
-
 ```bibtex
 @article{postureinspace2026,
-  title={Scalable, Camera-Independent Biomechanical Monitoring of Astronaut Posture in Microgravity},
-  author={},
+  title={Camera-Independent Biomechanical Monitoring of Astronaut Posture in Microgravity},
   year={2026},
   url={https://github.com/huseyinsihat/PostureInSpace}
 }
@@ -235,12 +116,8 @@ If you use this framework in your research, please cite:
 
 ### License
 
-This project is licensed under the MIT License.
-
-### Contact
-
-For questions or collaboration: [GitHub Issues](https://github.com/huseyinsihat/PostureInSpace/issues)
+MIT License
 
 ---
 
-**Keywords:** Microgravity, Biomechanics, Posture Analysis, Rotation Invariance, ISS, Video Analysis, Astronaut Health
+**Keywords:** Microgravity · Biomechanics · ISS · Rotation-Invariant · Video Analysis
