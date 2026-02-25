@@ -1,6 +1,9 @@
 # Şartname klasörü - sadece lokal
 sartname/
 
+# Analiz metin dosyaları - sadece lokal
+analysis/pdf_text/
+
 # Python
 __pycache__/
 *.py[cod]
